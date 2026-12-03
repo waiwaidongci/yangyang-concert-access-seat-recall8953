@@ -1,0 +1,177 @@
+{
+  "settings": {
+    "sections": [
+      "main",
+      "balcony"
+    ],
+    "preferred": [
+      "main"
+    ],
+    "wheelchair_boost": 9,
+    "hearing_boost": 2,
+    "route_distance_limit": 20
+  },
+  "next_settings": {
+    "sections": [
+      "main",
+      "balcony"
+    ],
+    "preferred": [
+      "main"
+    ],
+    "wheelchair_boost": 12,
+    "hearing_boost": 2,
+    "route_distance_limit": 15
+  },
+  "record": {
+    "performance": "EVENING-19",
+    "section": "main",
+    "stage_rows": 8,
+    "distance": 12,
+    "seats": {
+      "A01": {
+        "kind": "wheelchair",
+        "neighbors": [
+          "A02",
+          "A03"
+        ]
+      },
+      "A02": {
+        "kind": "standard",
+        "neighbors": [
+          "A01",
+          "A04"
+        ]
+      },
+      "A03": {
+        "kind": "hearing",
+        "neighbors": [
+          "A01",
+          "A04"
+        ]
+      },
+      "A04": {
+        "kind": "standard",
+        "neighbors": [
+          "A02",
+          "A03"
+        ]
+      }
+    }
+  },
+  "other_record": {
+    "performance": "EVENING-19",
+    "section": "main",
+    "stage_rows": 9,
+    "distance": 13,
+    "seats": {
+      "B01": {
+        "kind": "wheelchair",
+        "neighbors": [
+          "B02",
+          "B03"
+        ]
+      },
+      "B02": {
+        "kind": "standard",
+        "neighbors": [
+          "B01",
+          "B04"
+        ]
+      },
+      "B03": {
+        "kind": "hearing",
+        "neighbors": [
+          "B01",
+          "B04"
+        ]
+      },
+      "B04": {
+        "kind": "standard",
+        "neighbors": [
+          "B02",
+          "B03"
+        ]
+      }
+    }
+  },
+  "dirty_record": {
+    "performance": "EVENING-19",
+    "section": "main",
+    "stage_rows": 8,
+    "distance": 12,
+    "seats": {
+      "A01": {
+        "kind": "wheelchair",
+        "neighbors": [
+          "A02"
+        ]
+      },
+      "A02": {
+        "kind": "standard",
+        "neighbors": []
+      }
+    }
+  },
+  "control": {
+    "open": true,
+    "disabled": [],
+    "groups": [
+      "members",
+      "public"
+    ],
+    "show_date": "2026-10-25"
+  },
+  "block": {
+    "open": false,
+    "disabled": [
+      "A01"
+    ],
+    "groups": [
+      "members",
+      "public"
+    ],
+    "show_date": "2026-10-25"
+  },
+  "criteria": {
+    "performance": "EVENING-19",
+    "party": 2,
+    "wheelchairs": 1,
+    "hearing": 0,
+    "group": "public"
+  },
+  "query_failure": {
+    "performance": "EVENING-19",
+    "party": 2,
+    "wheelchairs": 3,
+    "hearing": 0,
+    "group": "public"
+  },
+  "delivery_option": {
+    "hold_days": 2
+  },
+  "result_field": "reservation",
+  "actions": [
+    "stage-access-preferences",
+    "activate-access-preferences",
+    "access-preferences",
+    "access-preference-timeline",
+    "access-preference-diff",
+    "ingest-seat-block",
+    "get-seat-block",
+    "seat-block-revisions",
+    "seat-block-quarantine",
+    "publish-seat-rules",
+    "seat-rules",
+    "seat-rules-history",
+    "seat-rule-coverage",
+    "find-accessible-seats",
+    "explain-seat-block",
+    "compare-seat-days",
+    "hold-access-seats",
+    "access-hold-status",
+    "release-access-hold",
+    "access-hold-history",
+    "audit-accessibility"
+  ]
+}

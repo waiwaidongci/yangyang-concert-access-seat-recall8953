@@ -1,0 +1,445 @@
+[
+  {
+    "action": "stage-access-preferences",
+    "data": {
+      "version": "spring",
+      "settings": {
+        "sections": [
+          "main",
+          "balcony"
+        ],
+        "preferred": [
+          "main"
+        ],
+        "wheelchair_boost": 9,
+        "hearing_boost": 2,
+        "route_distance_limit": 20
+      }
+    },
+    "expect": {
+      "version": "spring"
+    }
+  },
+  {
+    "action": "activate-access-preferences",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-01"
+    },
+    "expect": {
+      "activation": 1
+    }
+  },
+  {
+    "action": "ingest-seat-block",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 1,
+      "data": {
+        "performance": "EVENING-19",
+        "section": "main",
+        "stage_rows": 8,
+        "distance": 12,
+        "seats": {
+          "A01": {
+            "kind": "wheelchair",
+            "neighbors": [
+              "A02",
+              "A03"
+            ]
+          },
+          "A02": {
+            "kind": "standard",
+            "neighbors": [
+              "A01",
+              "A04"
+            ]
+          },
+          "A03": {
+            "kind": "hearing",
+            "neighbors": [
+              "A01",
+              "A04"
+            ]
+          },
+          "A04": {
+            "kind": "standard",
+            "neighbors": [
+              "A02",
+              "A03"
+            ]
+          }
+        }
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "ingest-seat-block",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 1,
+      "data": {
+        "performance": "EVENING-19",
+        "section": "main",
+        "stage_rows": 9,
+        "distance": 13,
+        "seats": {
+          "B01": {
+            "kind": "wheelchair",
+            "neighbors": [
+              "B02",
+              "B03"
+            ]
+          },
+          "B02": {
+            "kind": "standard",
+            "neighbors": [
+              "B01",
+              "B04"
+            ]
+          },
+          "B03": {
+            "kind": "hearing",
+            "neighbors": [
+              "B01",
+              "B04"
+            ]
+          },
+          "B04": {
+            "kind": "standard",
+            "neighbors": [
+              "B02",
+              "B03"
+            ]
+          }
+        }
+      }
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "publish-seat-rules",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "open": true,
+        "disabled": [],
+        "groups": [
+          "members",
+          "public"
+        ],
+        "show_date": "2026-10-25"
+      },
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "publish-seat-rules",
+    "data": {
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "open": true,
+        "disabled": [],
+        "groups": [
+          "members",
+          "public"
+        ],
+        "show_date": "2026-10-25"
+      },
+      "key": "SOURCE-92"
+    },
+    "expect": {
+      "control_version": 1
+    }
+  },
+  {
+    "action": "find-accessible-seats",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "performance": "EVENING-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "find-accessible-seats",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "performance": "EVENING-19",
+        "party": 2,
+        "wheelchairs": 3,
+        "hearing": 0,
+        "group": "public"
+      }
+    },
+    "error": 422
+  },
+  {
+    "action": "hold-access-seats",
+    "data": {
+      "day": "2026-10-09",
+      "criteria": {
+        "performance": "EVENING-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      },
+      "key": "SOURCE-71",
+      "client": "dispatch",
+      "client_ref": "lookup-931",
+      "hold_days": 2
+    },
+    "expect": {
+      "status": "issued",
+      "key": "SOURCE-71"
+    }
+  },
+  {
+    "action": "ingest-seat-block",
+    "data": {
+      "key": "SOURCE-71",
+      "revision": 2,
+      "data": {
+        "performance": "EVENING-19",
+        "section": "main",
+        "stage_rows": 8,
+        "distance": 12,
+        "seats": {
+          "A01": {
+            "kind": "wheelchair",
+            "neighbors": [
+              "A02"
+            ]
+          },
+          "A02": {
+            "kind": "standard",
+            "neighbors": []
+          }
+        }
+      }
+    },
+    "expect": {
+      "admitted": false
+    }
+  },
+  {
+    "action": "get-seat-block",
+    "data": {
+      "key": "SOURCE-71"
+    },
+    "expect": {
+      "source": {
+        "active": true,
+        "checksum": "2197fa19c2cdd7d1bb209894f3cc3aa504266f75950f92ad461ade37cc6424fb",
+        "data": {
+          "performance": "EVENING-19",
+          "section": "main",
+          "stage_rows": 8,
+          "distance": 12,
+          "seats": {
+            "A01": {
+              "kind": "wheelchair",
+              "neighbors": [
+                "A02",
+                "A03"
+              ]
+            },
+            "A02": {
+              "kind": "standard",
+              "neighbors": [
+                "A01",
+                "A04"
+              ]
+            },
+            "A03": {
+              "kind": "hearing",
+              "neighbors": [
+                "A01",
+                "A04"
+              ]
+            },
+            "A04": {
+              "kind": "standard",
+              "neighbors": [
+                "A02",
+                "A03"
+              ]
+            }
+          }
+        },
+        "key": "SOURCE-71",
+        "revision": 1
+      }
+    }
+  },
+  {
+    "action": "stage-access-preferences",
+    "data": {
+      "version": "autumn",
+      "settings": {
+        "sections": [
+          "main",
+          "balcony"
+        ],
+        "preferred": [
+          "main"
+        ],
+        "wheelchair_boost": 12,
+        "hearing_boost": 2,
+        "route_distance_limit": 15
+      }
+    },
+    "expect": {
+      "version": "autumn"
+    }
+  },
+  {
+    "action": "activate-access-preferences",
+    "data": {
+      "version": "autumn",
+      "starts": "2026-10-12"
+    },
+    "expect": {
+      "activation": 2
+    }
+  },
+  {
+    "action": "find-accessible-seats",
+    "data": {
+      "day": "2026-10-12",
+      "criteria": {
+        "performance": "EVENING-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      }
+    },
+    "expect": {
+      "total": 2,
+      "policy_version": "autumn"
+    }
+  },
+  {
+    "action": "publish-seat-rules",
+    "data": {
+      "key": "SOURCE-71",
+      "version": 2,
+      "starts": "2026-10-13",
+      "config": {
+        "open": false,
+        "disabled": [
+          "A01"
+        ],
+        "groups": [
+          "members",
+          "public"
+        ],
+        "show_date": "2026-10-25"
+      }
+    },
+    "expect": {
+      "control_version": 2
+    }
+  },
+  {
+    "action": "find-accessible-seats",
+    "data": {
+      "day": "2026-10-13",
+      "criteria": {
+        "performance": "EVENING-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      }
+    },
+    "expect": {
+      "total": 1
+    }
+  },
+  {
+    "action": "activate-access-preferences",
+    "data": {
+      "version": "spring",
+      "starts": "2026-10-14",
+      "reason": "rollback"
+    },
+    "expect": {
+      "activation": 3,
+      "version": "spring"
+    }
+  },
+  {
+    "action": "find-accessible-seats",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "performance": "EVENING-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      }
+    },
+    "expect": {
+      "total": 1,
+      "policy_version": "spring"
+    }
+  },
+  {
+    "action": "ingest-seat-block",
+    "data": {
+      "key": "SOURCE-92",
+      "revision": 2,
+      "active": false,
+      "data": {}
+    },
+    "expect": {
+      "admitted": true
+    }
+  },
+  {
+    "action": "find-accessible-seats",
+    "data": {
+      "day": "2026-10-14",
+      "criteria": {
+        "performance": "EVENING-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      }
+    },
+    "expect": {
+      "total": 0
+    }
+  },
+  {
+    "action": "access-hold-history",
+    "data": {
+      "client": "dispatch",
+      "day": "2026-10-14"
+    }
+  }
+]

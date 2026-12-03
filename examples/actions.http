@@ -1,0 +1,28 @@
+@base = http://127.0.0.1:19505
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/stage-access-preferences
+Content-Type: application/json
+
+{
+  "version": "spring",
+  "settings": {
+    "sections": [
+      "main",
+      "balcony"
+    ],
+    "preferred": [
+      "main"
+    ],
+    "wheelchair_boost": 9,
+    "hearing_boost": 2,
+    "route_distance_limit": 20
+  }
+}
