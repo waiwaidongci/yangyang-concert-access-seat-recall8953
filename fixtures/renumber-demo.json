@@ -1,0 +1,148 @@
+[
+  {
+    "action": "stage-access-preferences",
+    "data": {
+      "version": "renum",
+      "settings": {
+        "sections": ["main", "balcony"],
+        "preferred": ["main"],
+        "wheelchair_boost": 9,
+        "hearing_boost": 2,
+        "route_distance_limit": 20
+      }
+    },
+    "expect": {"version": "renum"}
+  },
+  {
+    "action": "activate-access-preferences",
+    "data": {"version": "renum", "starts": "2026-10-01"},
+    "expect": {"activation": 1}
+  },
+  {
+    "action": "ingest-seat-block",
+    "data": {
+      "key": "ZONE-1",
+      "revision": 1,
+      "data": {
+        "performance": "REN-19",
+        "section": "main",
+        "stage_rows": 8,
+        "distance": 12,
+        "seats": {
+          "A01": {"kind": "wheelchair", "neighbors": ["A02"]},
+          "A02": {"kind": "standard", "neighbors": ["A01", "A03"]},
+          "A03": {"kind": "wheelchair", "neighbors": ["A02", "A04"]},
+          "A04": {"kind": "standard", "neighbors": ["A03", "A05"]},
+          "A05": {"kind": "hearing", "neighbors": ["A04", "A06"]},
+          "A06": {"kind": "standard", "neighbors": ["A05"]}
+        }
+      }
+    },
+    "expect": {"admitted": true}
+  },
+  {
+    "action": "publish-seat-rules",
+    "data": {
+      "key": "ZONE-1",
+      "version": 1,
+      "starts": "2026-10-02",
+      "config": {
+        "open": true,
+        "disabled": [],
+        "groups": ["members", "public"],
+        "show_date": "2026-10-25"
+      }
+    },
+    "expect": {"control_version": 1}
+  },
+  {
+    "action": "ingest-renumber-survey",
+    "data": {
+      "key": "ZONE-1",
+      "revision": 1,
+      "candidates": {
+        "A01": ["N01"],
+        "A02": ["N02"],
+        "A03": ["N03"],
+        "A04": ["N04"],
+        "A05": ["N05"],
+        "A06": ["N06"]
+      }
+    },
+    "expect": {"admitted": true, "feasible": true, "plan_count": 1, "active_revision": 1, "applied": true}
+  },
+  {
+    "action": "renumber-mapping",
+    "data": {"key": "ZONE-1"},
+    "expect": {"active_revision": 1, "plan_count": 1}
+  },
+  {
+    "action": "find-renumber-seats",
+    "data": {
+      "day": "2026-10-09",
+      "key": "ZONE-1",
+      "criteria": {
+        "performance": "REN-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      }
+    },
+    "expect": {"total": 1, "mapping_revision": 1}
+  },
+  {
+    "action": "hold-access-seats",
+    "data": {
+      "day": "2026-10-09",
+      "key": "ZONE-1",
+      "criteria": {
+        "performance": "REN-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      },
+      "client": "dispatch",
+      "client_ref": "renum-lookup-1",
+      "hold_days": 2,
+      "renumber": true
+    },
+    "expect": {"status": "issued", "key": "ZONE-1"}
+  },
+  {
+    "action": "ingest-renumber-survey",
+    "data": {
+      "key": "ZONE-1",
+      "revision": 2,
+      "candidates": {
+        "A01": ["N01"],
+        "A02": ["N02"],
+        "A03": ["N03"],
+        "A04": ["N04"],
+        "A05": ["N05"],
+        "A06": ["N06"]
+      }
+    },
+    "expect": {"feasible": true, "active_revision": 2, "applied": true}
+  },
+  {
+    "action": "renumber-ledger",
+    "data": {"key": "ZONE-1", "limit": 50}
+  },
+  {
+    "action": "find-renumber-seats",
+    "data": {
+      "day": "2026-10-09",
+      "key": "ZONE-1",
+      "criteria": {
+        "performance": "REN-19",
+        "party": 2,
+        "wheelchairs": 1,
+        "hearing": 0,
+        "group": "public"
+      }
+    },
+    "expect": {"total": 1, "mapping_revision": 2}
+  }
+]

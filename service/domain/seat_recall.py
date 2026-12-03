@@ -35,6 +35,10 @@ def ticket(active, record, control, query, proof):
 
 
 def evaluate(db, data, only=None, reservation=None):
+    if data.get("renumber") and only is not None:
+        # Renumbered-zone evaluation with perfect-plan robustness.
+        from . import renumber
+        return renumber.evaluate(db, data, only, reservation)
     channel = policy.channel_of(data)
     day = policy.day_of(data["day"])
     active = policy.current(db, channel, day)
@@ -69,6 +73,10 @@ def evaluate(db, data, only=None, reservation=None):
 
 
 def search(db, data):
+    if data.get("renumber"):
+        # A renumber-aware search through the standard action entry point.
+        from . import renumber
+        return renumber.search(db, data)
     limit = constraints.integer(data.get("limit", 25), "limit", 1, 200)
     evaluation = evaluate(db, data)
     return {"channel": evaluation.active["channel"], "policy_version": evaluation.active["version"],

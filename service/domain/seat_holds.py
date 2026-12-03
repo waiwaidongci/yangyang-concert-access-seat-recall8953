@@ -75,6 +75,10 @@ def issue(db, data):
     client_ref = policy.version_of(data["client_ref"])
     query = {"channel": channel, "day": policy.day_of(data["day"]), "key": key,
              "criteria": data["criteria"]}
+    if data.get("renumber") is not None:
+        # Renumbered-zone hold: candidates carry new numbers and the entry is
+        # ordered against supplementary surveys in the shared ledger.
+        query["renumber"] = data["renumber"]
     token = data.get("token")
     if token is not None and (not isinstance(token, str) or len(token) != 64):
         raise ValueError("token must be the search evidence digest")
@@ -96,6 +100,11 @@ def issue(db, data):
     version_keys = ("revision", "policy_version", "activation", "control_version")
     result["versions"] = {key: candidate[key] for key in version_keys}
     receipt = secrets.token_hex(16)
+    if query.get("renumber"):
+        from . import renumber
+        # The ledger row is committed in this same write transaction, so its
+        # sequence is the 入账 order relative to concurrent survey entries.
+        result["renumber"] = renumber.record_hold_entry(db, query, candidate, receipt)
     db.execute(
         "INSERT INTO issuance(receipt,channel,key,client,client_ref,day,query,input_digest,result,token) "
         "VALUES(?,?,?,?,?,?,?,?,?,?)",

@@ -11,7 +11,11 @@ python3 -m service actions
 python3 -m service --db state/demo.sqlite3 demo
 python3 -m service --db state/demo.sqlite3 audit
 python3 -m service --db state/demo.sqlite3 serve
+python3 -m service --db state/renumber.sqlite3 demo --scenario fixtures/renumber-demo.json
 ```
+
+座位整区改号的勘验配对、全方案空闲推荐、补勘回退与入账顺序见 [业务说明](DOMAIN.md)
+的「座位改号与勘验方案」，动作清单以 `python3 -m service actions` 为准。
 
 使用 Python 3.11.2。CLI、HTTP 服务和测试仅依赖标准库。已有 pytest 的环境可直接执行 `pytest -q`。
 
